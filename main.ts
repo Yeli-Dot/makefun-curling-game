@@ -106,9 +106,15 @@ const result = {
   transcripts,
   checks,
 };
-mkdirSync(join(root, "out"), { recursive: true });
-writeFileSync(join(root, "out", "result.json"), JSON.stringify(result, null, 2) + "\n");
-console.log(`\nWrote out/result.json — ${checks.filter(c => c.ok).length}/${checks.length} checks passed.`);
+// The grader runs with a read-only filesystem outside /output, so writing the
+// manifest beside the repository may fail there; it is only a local report.
+try {
+  mkdirSync(join(root, "out"), { recursive: true });
+  writeFileSync(join(root, "out", "result.json"), JSON.stringify(result, null, 2) + "\n");
+  console.log(`\nWrote out/result.json — ${checks.filter(c => c.ok).length}/${checks.length} checks passed.`);
+} catch {
+  console.log(`\n${checks.filter(c => c.ok).length}/${checks.length} checks passed (manifest not written: read-only filesystem).`);
+}
 if (!ok) process.exit(1);
 
 // ---- hand the game in: copy game/ + screenshots/ to the output directory
