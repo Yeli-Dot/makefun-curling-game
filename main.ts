@@ -12,9 +12,10 @@
  * Then writes a machine-readable manifest to out/result.json.
  * Exits non-zero if any check fails.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDossier, type DossierCaps } from "./vendor/makefun-game.ts";
 
 const root: string = dirname(fileURLToPath(import.meta.url));
 
@@ -109,3 +110,23 @@ mkdirSync(join(root, "out"), { recursive: true });
 writeFileSync(join(root, "out", "result.json"), JSON.stringify(result, null, 2) + "\n");
 console.log(`\nWrote out/result.json — ${checks.filter(c => c.ok).length}/${checks.length} checks passed.`);
 if (!ok) process.exit(1);
+
+// ---- hand the game in: copy game/ + screenshots/ to the output directory
+// (/output in the grader, MAKEFUN_OUTPUT_DIR locally) and write dossier.json
+// with the vendored make.fun library, byte for byte as the gate rebuilds it.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+cpSync(join(root, "game"), join(outDir, "game"), { recursive: true });
+mkdirSync(join(outDir, "screenshots"), { recursive: true });
+if (existsSync(shotsDir)) {
+  cpSync(shotsDir, join(outDir, "screenshots"), { recursive: true });
+}
+const caps: DossierCaps = {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+};
+writeFileSync(join(outDir, "dossier.json"), buildDossier(outDir, caps));
+console.log(`Wrote ${join(outDir, "dossier.json")}`);
