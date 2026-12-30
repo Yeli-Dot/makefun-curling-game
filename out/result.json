@@ -1,0 +1,93 @@
+{
+  "game": "House Call — Curling",
+  "generatedAt": "2026-12-30T10:14:17.833Z",
+  "node": "v24.22.1",
+  "ok": true,
+  "entry": "game/index.html",
+  "screenshots": [
+    {
+      "file": "01-aiming.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 227877
+    },
+    {
+      "file": "02-collision.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 229265
+    },
+    {
+      "file": "03-house-closeup.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 215072
+    },
+    {
+      "file": "04-end-score.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 176249
+    }
+  ],
+  "transcripts": [
+    "session-1.md"
+  ],
+  "checks": [
+    {
+      "name": "game/index.html exists",
+      "ok": true,
+      "detail": "46810 bytes"
+    },
+    {
+      "name": "game is offline (no external resources / network calls)",
+      "ok": true,
+      "detail": "single self-contained file"
+    },
+    {
+      "name": "game has a canvas and a title",
+      "ok": true,
+      "detail": "House Call — Curling"
+    },
+    {
+      "name": "screenshots count is 3-4",
+      "ok": true,
+      "detail": "4 PNG files"
+    },
+    {
+      "name": "screenshot 01-aiming.png",
+      "ok": true,
+      "detail": "1280x720, 227877 bytes"
+    },
+    {
+      "name": "screenshot 02-collision.png",
+      "ok": true,
+      "detail": "1280x720, 229265 bytes"
+    },
+    {
+      "name": "screenshot 03-house-closeup.png",
+      "ok": true,
+      "detail": "1280x720, 215072 bytes"
+    },
+    {
+      "name": "screenshot 04-end-score.png",
+      "ok": true,
+      "detail": "1280x720, 176249 bytes"
+    },
+    {
+      "name": "README.md exists",
+      "ok": true,
+      "detail": "4019 bytes"
+    },
+    {
+      "name": "LICENSE exists",
+      "ok": true,
+      "detail": "1080 bytes"
+    },
+    {
+      "name": "transcripts/ has at least one session record",
+      "ok": true,
+      "detail": "session-1.md"
+    }
+  ]
+}
